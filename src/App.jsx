@@ -3,6 +3,8 @@ import { Navigate, Routes, Route } from 'react-router-dom';
 
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
+
+import AdminDashboard from './pages/dashboard/AdminDashboard';
 import UserDashboard from './pages/dashboard/UserDashboard';
 import ProductDetail from './pages/dashboard/ProductDetail';
 import Cart from './pages/dashboard/Cart';
@@ -30,19 +32,6 @@ function RoleRoute({ allowedRole, children }) {
   return children;
 }
 
-// Dashboard Admin sementara
-function AdminDashboard() {
-  const user = JSON.parse(localStorage.getItem('user') || '{}');
-
-  return (
-    <main className="dashboard-placeholder">
-      <h1>ATKMart Admin Dashboard</h1>
-      <p>Selamat datang, {user.nama}!</p>
-      <p>Role: Administrator</p>
-    </main>
-  );
-}
-
 function App() {
   const token = localStorage.getItem('token');
   const user = JSON.parse(localStorage.getItem('user') || 'null');
@@ -56,6 +45,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to={dashboardPath} replace />} />
+
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
@@ -64,6 +54,7 @@ function App() {
         element={<Navigate to={dashboardPath} replace />}
       />
 
+      {/* DASHBOARD ADMIN */}
       <Route
         path="/admin/dashboard"
         element={
@@ -73,6 +64,7 @@ function App() {
         }
       />
 
+      {/* DASHBOARD USER */}
       <Route
         path="/user/dashboard"
         element={
